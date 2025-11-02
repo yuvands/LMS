@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Apply for Loan{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg p-8">
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">New Loan Application</h2>
+    <form method="POST" action="{{ url_for('apply_loan') }}" class="space-y-6">
+        
+        <div>
+            <label for="product_id" class="block text-sm font-medium text-gray-700">Loan Product</label>
+            <select name="product_id" id="product_id" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                <option value="" disabled selected>Select a loan type</option>
+                {% for product in products %}
+                    <option value="{{ product.product_id }}">
+                        {{ product.product_name }} ({{ "%.2f"|format(product.interest_rate_percent) }}%)
+                    </option>
+                {% endfor %}
+            </select>
+            <p class="mt-2 text-sm text-gray-500">Select the type of loan you are applying for.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label for="amount" class="block text-sm font-medium text-gray-700">Requested Amount ($)</label>
+                <input type="number" name="amount" id="amount" required step="0.01"
+                       placeholder="5000"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+            
+            <div>
+                <label for="term" class="block text-sm font-medium text-gray-700">Requested Term (Months)</label>
+                <input type="number" name="term" id="term" required
+                       placeholder="36"
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+        </div>
+        
+        <!-- You would add file upload fields for Documents and fields for Collateral here -->
+        
+        <div>
+            <button type="submit" 
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Submit Application
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
